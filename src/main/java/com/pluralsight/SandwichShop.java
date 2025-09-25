@@ -24,21 +24,18 @@ public class SandwichShop {
                 System.out.printf("Your total is $%.2f", sandwichPrice * discount);
 
             }
-
             //senior discount
             else if (age >= 65) {
                 double discount = .8;
                 System.out.printf("Your total is $%.2f", sandwichPrice * discount);
 
             }
-
             //regular price
             else {
                 System.out.printf("Your total is $%.2f", sandwichPrice);
-
             }
-
         }
+
         else {
             double sandwichPrice = 8.95;
 
@@ -50,22 +47,16 @@ public class SandwichShop {
             if (age <= 17) {
                 double discount = .9;
                 System.out.printf("Your total is $%.2f", sandwichPrice * discount);
-
             }
-
             //senior discount
             else if (age >= 65) {
                 double discount = .8;
                 System.out.printf("Your total is $%.2f", sandwichPrice * discount);
-
             }
-
             //regular price
             else {
                 System.out.printf("Your total is $%.2f", sandwichPrice);
-
             }
-
         }
     }
 }
