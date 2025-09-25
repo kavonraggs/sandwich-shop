@@ -4,59 +4,65 @@ import java.util.Scanner;
 
 public class SandwichShop {
     public static void main(String[] args) {
+
         Scanner myScanner = new Scanner(System.in);
 
         //Get sandwich size
-        System.out.println("Which size sandwich do you want? (1 = Regular or 2 = Large)");
+        System.out.println("Which size sandwich do you want? (1 = Regular or 2 = Large) ");
         int sandwichSize = myScanner.nextInt();
 
-        //regular sandwich
-        if (sandwichSize == 1){
-            double sandwichPrice = 5.45;
+        //Get age
+        System.out.println("What is your age? ");
+        int age = myScanner.nextInt();
+        myScanner.nextLine();
 
-            //discount
-            System.out.println("Enter your age for possible discount: ");
-            int age = myScanner.nextInt();
+        //Loaded?
+        System.out.println("Do you want your sandwich loaded? (Yes / No)");
+        String isLoaded = myScanner.nextLine();
 
-            //student discount
-            if (age <= 17) {
-                double discount = .9;
-                System.out.printf("Your total is $%.2f", sandwichPrice * discount);
+        double sandwichPrice;
+        double loadedUpcharge = 0;
+        double discount;
 
-            }
-            //senior discount
-            else if (age >= 65) {
-                double discount = .8;
-                System.out.printf("Your total is $%.2f", sandwichPrice * discount);
-
-            }
-            //regular price
-            else {
-                System.out.printf("Your total is $%.2f", sandwichPrice);
-            }
+        //pick size
+        if (sandwichSize == 1) {
+             sandwichPrice = 5.45;
         }
-
         else {
-            double sandwichPrice = 8.95;
+             sandwichPrice = 8.95;
+        }
 
-            //discount
-            System.out.println("Enter your age for possible discount: ");
-            int age = myScanner.nextInt();
-
-            //student discount
-            if (age <= 17) {
-                double discount = .9;
-                System.out.printf("Your total is $%.2f", sandwichPrice * discount);
+        //loaded upcharge
+        if (isLoaded.equalsIgnoreCase("Yes")){
+            if (sandwichSize == 1) {
+                 loadedUpcharge = 1;
             }
-            //senior discount
-            else if (age >= 65) {
-                double discount = .8;
-                System.out.printf("Your total is $%.2f", sandwichPrice * discount);
-            }
-            //regular price
             else {
-                System.out.printf("Your total is $%.2f", sandwichPrice);
+                 loadedUpcharge = 1.75;
             }
         }
+
+        // discounts
+        if (age <= 17) {
+             discount = .9;
+        }
+        else if (age >= 65) {
+             discount = .8;
+        }
+        else {
+             discount = 1;
+        }
+
+        double total = (sandwichPrice + loadedUpcharge) * discount;
+
+        System.out.printf("Your total is $%.2f", total);
+
+
+
+
+
+
+
+
     }
 }
